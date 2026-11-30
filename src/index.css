@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+@theme {
+  /* Paleta institucional estricta SEN Idiomas */
+  --color-sen-red: #D23228;
+  --color-sen-red-hover: #B5261D;
+  --color-sen-black: #0E0E0E;
+  --color-sen-charcoal: #161616;
+  --color-sen-white: #FFFFFF;
+  --color-sen-surface: #F4F4F4;
+  --color-sen-ink: #111111;
+  --color-sen-muted: #525252;
+  --color-sen-muted-dark: #A3A3A3;
+  --color-sen-border: #E5E5E5;
+
+  /* Tipografía dual */
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif-editorial: "Instrument Serif", Georgia, "Times New Roman", serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color: var(--color-sen-ink);
+    background-color: var(--color-sen-white);
+  }
+
+  body {
+    margin: 0;
+    line-height: 1.5;
+    text-align: start;
+    overflow-x: clip;
+  }
+
+  /* Focus ring accesible con identidad editorial SEN */
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid #D23228;
+    outline-offset: 2px;
+  }
+}
+
+/* Tipografía editorial responsiva y fluida (max <= 2.5x min para WCAG 1.4.4) */
+.editorial-hero-title {
+  font-size: clamp(2.125rem, 1.4rem + 3.2vw, 4.25rem);
+  line-height: 1.03;
+  letter-spacing: -0.03em;
+  font-kerning: normal;
+  font-feature-settings: "kern" 1;
+  text-wrap: balance;
+}
+
+/* Breadcrumb editorial semántico con separador CSS oculto para lectores de pantalla */
+.sen-breadcrumb > ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sen-breadcrumb > ol > li {
+  display: inline-flex;
+  align-items: center;
+}
+
+.sen-breadcrumb > ol > li + li::before {
+  content: "/";
+  content: "/" / "";
+  color: #A3A3A3;
+  font-weight: 400;
+  margin-inline: 0.625rem;
+}
+
+.editorial-section-title {
+  font-size: clamp(1.625rem, 1.25rem + 1.5vw, 2.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.editorial-serif-accent {
+  font-family: var(--font-serif-editorial);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.editorial-copy {
+  text-wrap: pretty;
+  max-width: 65ch;
+}
+
+/* ==========================================================================
+   Native <dialog> — Lightbox y Modales de Confirmación
+   Siguiendo modern-web-guidance (dialog + prevent-page-scroll-under-modal-dialog)
+   ========================================================================== */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Lightbox fullscreen sin mostrar el dialog cuando está cerrado */
+dialog.sen-lightbox {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  color: #FFFFFF;
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100dvh;
+}
+
+dialog.sen-lightbox[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog.sen-lightbox::backdrop {
+  background-color: rgba(14, 14, 14, 0.96);
+}
+
+/* Modal de confirmación centrado */
+dialog.sen-confirm-dialog {
+  padding: 0;
+  margin: auto;
+  border: 1px solid #E5E5E5;
+  border-radius: 0;
+  background-color: #FFFFFF;
+  color: #111111;
+  width: min(92vw, 30rem);
+  max-height: 90dvh;
+}
+
+dialog.sen-confirm-dialog[open] {
+  display: block;
+}
+
+dialog.sen-confirm-dialog::backdrop {
+  background-color: rgba(14, 14, 14, 0.78);
+}
+
+/* ==========================================================================
+   Native <progress> — Barra de progreso editorial SEN (bordes rectos)
+   Reglas separadas por motor (WebKit/Blink vs Firefox), sin agruparlas
+   ========================================================================== */
+progress.sen-progress {
+  appearance: none;
+  border: 0 solid;
+  border-radius: 0;
+  overflow: clip;
+  display: block;
+  width: 100%;
+  height: 0.5rem;
+  background: #E5E5E5;
+}
+
+progress.sen-progress::-webkit-progress-bar {
+  background: transparent;
+}
+
+progress.sen-progress::-webkit-progress-value {
+  background: #D23228;
+  border-radius: 0;
+  transition: inline-size 0.25s ease;
+}
+
+progress.sen-progress::-moz-progress-bar {
+  background: #D23228;
+  border-radius: 0;
+  transition: inline-size 0.25s ease;
+}
+
+/* Cintillo divisorio editorial con desplazamiento suave respetando reduced-motion */
+@keyframes sen-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.sen-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: sen-marquee 38s linear infinite;
+}
+
+.sen-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .sen-marquee-track {
+    animation: none;
+  }
+}
